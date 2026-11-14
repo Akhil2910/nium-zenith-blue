@@ -11,6 +11,10 @@ import { Button } from "@/components/ui/button";
 import applicationFormat from "@/assets/docs/Prescribed_Application_Format.docx.asset.json";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
+// TUFIDC notices (Chief Investment Officer, Chief Information Officer) share the blue title and application format.
+const TUFIDC_NOTICE_IDS = ["1ffc7fed-9df0-40a3-a449-e377de68fee7", "65e26c04-6ddb-49e8-8aa1-e4f59299b155"];
+const TUFIDC_FORM_KEYS = ["1FAIpQLSev9slI6TChgW7y8TEBxwn93ItTl_e0dv5hdTELlZyrsmqNSQ", "1FAIpQLScmTy2muNaqhW2b29nW1bWEK7A5bOjYLBsBNFyFq5wBkvpoPw"];
+
 export type PostingKind = "tender" | "job" | "internship" | "competition";
 
 export type Posting = {
@@ -147,7 +151,7 @@ function PostingCard({
         )}
       </div>
 
-      <h2 className={`mt-5 font-display text-2xl font-bold leading-snug ${p.id === "1ffc7fed-9df0-40a3-a449-e377de68fee7" ? "text-notice-title" : "text-foreground"}`}>
+      <h2 className={`mt-5 font-display text-2xl font-bold leading-snug ${TUFIDC_NOTICE_IDS.includes(p.id) ? "text-notice-title" : "text-foreground"}`}>
         {p.title}
       </h2>
 
@@ -197,7 +201,7 @@ function PostingCard({
       )}
 
       <div className="mt-7 flex flex-wrap items-center gap-3">
-        {p.kind === "job" && p.form_url?.includes("1FAIpQLSev9slI6TChgW7y8TEBxwn93ItTl_e0dv5hdTELlZyrsmqNSQ") && (
+        {p.kind === "job" && TUFIDC_FORM_KEYS.some((key) => p.form_url?.includes(key)) && (
           <Button asChild variant="outline" className="h-auto min-h-10 max-w-full whitespace-normal px-5 py-2.5 text-left">
             <a href={applicationFormat.url} download="Prescribed_Application_Format.docx">
               <Download size={16} /> Download Prescribed Application Format
