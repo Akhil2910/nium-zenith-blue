@@ -13,7 +13,8 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 
 // TUFIDC notices (Chief Investment Officer, Chief Information Officer) share the blue title and application format.
 const TUFIDC_NOTICE_IDS = ["1ffc7fed-9df0-40a3-a449-e377de68fee7", "65e26c04-6ddb-49e8-8aa1-e4f59299b155"];
-const TUFIDC_FORM_KEYS = ["1FAIpQLSev9slI6TChgW7y8TEBxwn93ItTl_e0dv5hdTELlZyrsmqNSQ", "1FAIpQLScmTy2muNaqhW2b29nW1bWEK7A5bOjYLBsBNFyFq5wBkvpoPw"];
+const TUFIDC_FORM_KEYS = ["1FAIpQLSev9slI6TChgW7y8TEBxwn93ItTl_e0dv5hdTELlZyrsmqNSQ", "1FAIpQLScmTy2muNaqhW2b29nW1bWEK7A5bOjYLBsBNFyFq5wBkvpoPw", "1FAIpQLSc1rZnBENpRE9N3ACrOl6l7Y7V981SdbxwSnHyI5mUcBF1BZQ"];
+const isTufidcForm = (url: string | null) => TUFIDC_FORM_KEYS.some((key) => url?.includes(key));
 
 export type PostingKind = "tender" | "job" | "internship" | "competition";
 
@@ -151,7 +152,7 @@ function PostingCard({
         )}
       </div>
 
-      <h2 className={`mt-5 font-display text-2xl font-bold leading-snug ${TUFIDC_NOTICE_IDS.includes(p.id) ? "text-notice-title" : "text-foreground"}`}>
+      <h2 className={`mt-5 font-display text-2xl font-bold leading-snug ${TUFIDC_NOTICE_IDS.includes(p.id) || isTufidcForm(p.form_url) ? "text-notice-title" : "text-foreground"}`}>
         {p.title}
       </h2>
 
@@ -201,7 +202,7 @@ function PostingCard({
       )}
 
       <div className="mt-7 flex flex-wrap items-center gap-3">
-        {p.kind === "job" && TUFIDC_FORM_KEYS.some((key) => p.form_url?.includes(key)) && (
+        {p.kind === "job" && isTufidcForm(p.form_url) && (
           <Button asChild variant="outline" className="h-auto min-h-10 max-w-full whitespace-normal px-5 py-2.5 text-left">
             <a href={applicationFormat.url} download="Prescribed_Application_Format.docx">
               <Download size={16} /> Download Prescribed Application Format
@@ -234,6 +235,8 @@ function PostingCard({
 }
 
 function NoticeDetails({ details, collapsible }: { details: string; collapsible: boolean }) {
+  // Notices written with markers: "## " = collapsible post, "### " = bold heading, "> " = bold key-detail line.
+  if (/^## /m.test(details)) return <MarkedNotice details={details} />;
   const lines = details.split("\n");
   const sections: { heading: string; lines: string[] }[] = [];
   const introduction: string[] = [];
@@ -281,6 +284,60 @@ function NoticeDetails({ details, collapsible }: { details: string; collapsible:
       </Accordion>
     )}
   </>;
+}
+
+function MarkedNotice({ details }: { details: string }) {
+  const intro: string[] = [];
+  const posts: { heading: string; lines: string[] }[] = [];
+  for (const line of details.split("\n")) {
+    if (line.startsWith("## ")) posts.push({ heading: line.slice(3), lines: [] });
+    else (posts.at(-1)?.lines ?? intro).push(line);
+  }
+
+  const renderLines = (content: string[]) => {
+    const out: React.ReactNode[] = [];
+    let facts: string[] = [];
+    const flush = (key: number) => {
+      if (facts.length === 0) return;
+      out.push(
+        <div key={`f${key}`} className="space-y-1.5 rounded-md border border-border bg-muted px-4 py-3 text-foreground">
+          {facts.map((fact, i) => (
+            <p key={i} className="whitespace-pre-wrap break-words font-bold leading-snug">{fact}</p>
+          ))}
+        </div>,
+      );
+      facts = [];
+    };
+    content.forEach((line, index) => {
+      if (line.startsWith("> ")) return void facts.push(line.slice(2));
+      flush(index);
+      if (line.startsWith("### ")) {
+        out.push(<h3 key={index} className="pt-2 font-bold text-base text-foreground whitespace-pre-wrap break-words">{line.slice(4)}</h3>);
+      } else if (line.trim()) {
+        out.push(<p key={index} className="whitespace-pre-wrap break-words text-muted-foreground">{line}</p>);
+      }
+    });
+    flush(content.length);
+    return out;
+  };
+
+  return (
+    <>
+      <div className="space-y-3">{renderLines(intro)}</div>
+      {posts.length > 0 && (
+        <Accordion type="multiple" className="mt-4 space-y-3">
+          {posts.map((post, index) => (
+            <AccordionItem key={index} value={`post-${index}`} className="border-0">
+              <AccordionTrigger className="gap-4 rounded-md border border-border bg-muted px-4 py-4 text-left text-base font-bold text-foreground hover:no-underline [&>svg]:text-foreground">
+                <span className="whitespace-pre-wrap break-words">{post.heading}</span>
+              </AccordionTrigger>
+              <AccordionContent className="space-y-3 px-4 pt-4">{renderLines(post.lines)}</AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      )}
+    </>
+  );
 }
 
 function ApplyForm({ postingId, onDone }: { postingId: string; onDone: () => void }) {
