@@ -25,6 +25,7 @@ export type Database = {
           posting_id: string
           resume_path: string | null
         }
+        ComputedFields: never
         Insert: {
           cover_note?: string | null
           created_at?: string
@@ -65,6 +66,7 @@ export type Database = {
           organization: string | null
           phone: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -104,6 +106,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           coordinator?: string | null
           created_at?: string
@@ -148,6 +151,7 @@ export type Database = {
           slug: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           is_visible?: boolean
           slug: string
@@ -176,6 +180,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -227,6 +232,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -276,6 +282,7 @@ export type Database = {
           phone: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -320,6 +327,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -360,6 +368,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           badge?: string | null
           created_at?: string
@@ -391,6 +400,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
