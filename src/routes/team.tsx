@@ -7,6 +7,7 @@ import { Footer } from "@/components/sections/Footer";
 import secImg from "@/assets/secretary-sridevi.webp";
 import { BackButton } from "@/components/BackButton";
 import { supabase } from "@/integrations/supabase/client";
+import { resolveTeamPhoto } from "@/lib/team-photo";
 
 export const Route = createFileRoute("/team")({
   component: TeamPage,
@@ -16,6 +17,8 @@ export const Route = createFileRoute("/team")({
       { name: "description", content: "Meet the leadership, advisor, directors, IT team and knowledge management team of NIUM." },
       { property: "og:title", content: "NIUM Team" },
       { property: "og:description", content: "Leadership and staff of the National Institute of Urban Management, Government of Telangana." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
 });
@@ -36,7 +39,7 @@ const BUNDLED_PHOTOS: Record<string, string> = {
 };
 
 function photoOf(m: Member) {
-  return m.photo_url ?? BUNDLED_PHOTOS[m.name] ?? null;
+  return resolveTeamPhoto(m.photo_url) ?? BUNDLED_PHOTOS[m.name] ?? null;
 }
 
 function initials(name: string) {

@@ -1,0 +1,3 @@
+- [x] Recover 26 available employee portraits and bundle them for AWS.
+- [x] Use local portraits on team cards, profile dialogs and admin previews without changing stored URLs or replacement uploads.
+- [x] Verify all 26 portrait URLs, mobile/desktop viewing, profile dialog and regression tests.

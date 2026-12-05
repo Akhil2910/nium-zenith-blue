@@ -3,6 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Eye, EyeOff, ImagePlus, Pencil, Plus, Trash2, UsersRound, X } from "lucide-react";
 import { uploadPoster } from "@/lib/poster-upload";
+import { resolveTeamPhoto } from "@/lib/team-photo";
 
 export const TEAM_GROUPS = [
   { key: "dg", label: "Director General" },
@@ -217,7 +218,7 @@ export function TeamManager({ isAdmin }: { isAdmin: boolean }) {
         {rows.map((m) => (
           <div key={m.id} className="p-4 flex items-start gap-4 hover:bg-surface">
             {m.photo_url ? (
-              <img src={m.photo_url} alt={m.name} loading="lazy" className="h-12 w-12 shrink-0 rounded-lg object-cover border border-border" />
+              <img src={resolveTeamPhoto(m.photo_url) ?? undefined} alt={m.name} loading="lazy" className="h-12 w-12 shrink-0 rounded-lg object-cover border border-border" />
             ) : (
               <div className="h-12 w-12 shrink-0 rounded-lg border border-border bg-surface" />
             )}
