@@ -7,11 +7,20 @@ const socials = [
   { label: "LinkedIn", href: "https://www.linkedin.com/company/niumhyd/posts/?feedView=all", Icon: Linkedin },
 ];
 
+const quickLinks = [
+  { label: "CDMA", href: "https://emunicipal.telangana.gov.in/" },
+  { label: "Government of Telangana", href: "https://www.telangana.gov.in/" },
+  { label: "DTCP", href: "https://dtcp.telangana.gov.in/" },
+  { label: "PHMED", href: "https://publichealth.telangana.gov.in/home.do" },
+  { label: "NIUA", href: "https://niua.in/" },
+  { label: "MoHUA", href: "https://www.mohua.gov.in/" },
+];
+
 export function Footer() {
   return (
     <footer className="relative bg-[var(--navy)] text-white/80">
       <div className="mx-auto max-w-7xl px-6 py-14 grid md:grid-cols-12 gap-10">
-        <div className="md:col-span-5">
+        <div className="md:col-span-4">
           <div className="inline-flex h-16 rounded-xl bg-white items-center px-3 py-2">
             <img src={niumLogo.url} alt="National Institute of Urban Management" className="h-full w-auto object-contain" />
           </div>
@@ -36,7 +45,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="md:col-span-4">
+        <div className="md:col-span-2">
           <div className="text-xs uppercase tracking-wider text-white/50 font-semibold">Explore</div>
           <ul className="mt-4 space-y-2 text-sm">
             {[
@@ -52,6 +61,19 @@ export function Footer() {
               <li key={id}>
                 <a href={`#${id}`} className="hover:text-accent transition">
                   {l}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="md:col-span-3">
+          <div className="text-xs uppercase tracking-wider text-white/50 font-semibold">Quick Links</div>
+          <ul className="mt-4 space-y-2 text-sm">
+            {quickLinks.map(({ label, href }) => (
+              <li key={href}>
+                <a href={href} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition">
+                  {label}
                 </a>
               </li>
             ))}
