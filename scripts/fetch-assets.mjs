@@ -8,14 +8,14 @@
  * bundled with the app.
  *
  * Usage:  node scripts/fetch-assets.mjs
- * Env:    ASSET_BASE_URL (default https://nium-zenith-blue.lovable.app)
+ * Env:    ASSET_BASE_URL (defaults to the accessible NIUM preview asset host)
  */
 import { readdir, readFile, mkdir, writeFile, stat } from "node:fs/promises";
 import { join, dirname, resolve } from "node:path";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const PUBLIC_DIR = join(ROOT, "public");
-const BASE = (process.env.ASSET_BASE_URL || "https://nium-zenith-blue.lovable.app").replace(/\/$/, "");
+const BASE = (process.env.ASSET_BASE_URL || "https://id-preview--3807dafb-271b-4ead-8ada-67fa9a27b9c4.lovable.app").replace(/\/$/, "");
 
 async function walk(dir) {
   const out = [];
