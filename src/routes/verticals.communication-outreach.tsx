@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { pageUrl } from "@/lib/site";
 import { ArrowLeft, Megaphone } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/sections/Footer";
@@ -21,8 +22,11 @@ export const Route = createFileRoute("/verticals/communication-outreach")({
           "Citizen engagement initiatives — Happy Sundays, Urban Bytes and outreach across Telangana's Urban Local Bodies.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: pageUrl("/verticals/communication-outreach") },
     ],
+    links: [{ rel: "canonical", href: pageUrl("/verticals/communication-outreach") }],
   }),
+  staticData: { sitemap: true },
 });
 
 import { VerticalProjectBlock as ProjectBlock } from "@/components/VerticalProjectBlock";

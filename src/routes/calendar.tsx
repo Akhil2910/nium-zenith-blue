@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { pageUrl } from "@/lib/site";
 import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
@@ -16,8 +17,11 @@ export const Route = createFileRoute("/calendar")({
       { name: "description", content: "Annual calendar of training programmes, workshops and convenings hosted by the National Institute of Urban Management, Government of Telangana." },
       { property: "og:title", content: "NIUM Annual Calendar 2026" },
       { property: "og:description", content: "Browse and register for NIUM and MCR-HRD capacity building programmes month by month." },
+      { property: "og:url", content: pageUrl("/calendar") },
     ],
+    links: [{ rel: "canonical", href: pageUrl("/calendar") }],
   }),
+  staticData: { sitemap: true },
 });
 
 type EventRow = {

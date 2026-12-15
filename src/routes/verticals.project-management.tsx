@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { pageUrl } from "@/lib/site";
 import { ArrowLeft, ClipboardList } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/sections/Footer";
@@ -21,8 +22,11 @@ export const Route = createFileRoute("/verticals/project-management")({
           "End-to-end project management consultancy for Telangana urban programmes — ongoing and completed projects.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: pageUrl("/verticals/project-management") },
     ],
+    links: [{ rel: "canonical", href: pageUrl("/verticals/project-management") }],
   }),
+  staticData: { sitemap: true },
 });
 
 import { VerticalProjectBlock as ProjectBlock } from "@/components/VerticalProjectBlock";

@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { pageUrl } from "@/lib/site";
 import { PostingsBoard } from "@/components/PostingsBoard";
 
 export const Route = createFileRoute("/careers/internships")({
@@ -18,8 +19,11 @@ export const Route = createFileRoute("/careers/internships")({
           "Structured internships with mentorship and field exposure across Telangana's urban sector.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: pageUrl("/careers/internships") },
     ],
+    links: [{ rel: "canonical", href: pageUrl("/careers/internships") }],
   }),
+  staticData: { sitemap: true },
 });
 
 function InternshipsPage() {

@@ -6,7 +6,10 @@ import { Calendar, Lock, Mail, ArrowRight } from "lucide-react";
 
 export const Route = createFileRoute("/auth")({
   component: AuthPage,
-  head: () => ({ meta: [{ title: "Sign in — NIUM Annual Calendar" }] }),
+  head: () => ({
+    meta: [{ title: "Sign in — NIUM Annual Calendar" }, { name: "robots", content: "noindex" }],
+  }),
+  staticData: { sitemap: false },
 });
 
 function AuthPage() {

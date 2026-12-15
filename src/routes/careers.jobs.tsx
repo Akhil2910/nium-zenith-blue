@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { createFileRoute } from "@tanstack/react-router";
+import { pageUrl } from "@/lib/site";
 import { AlertTriangle, ChevronDown, ExternalLink, Mail, MapPin, Users } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/sections/Footer";
@@ -27,8 +28,11 @@ export const Route = createFileRoute("/careers/jobs")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      { property: "og:url", content: pageUrl("/careers/jobs") },
     ],
+    links: [{ rel: "canonical", href: pageUrl("/careers/jobs") }],
   }),
+  staticData: { sitemap: true },
 });
 
 function JobsPage() {

@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { pageUrl } from "@/lib/site";
 import { ArrowLeft, Landmark } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/sections/Footer";
@@ -22,8 +23,11 @@ export const Route = createFileRoute("/verticals/heritage-conservation")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:url", content: pageUrl("/verticals/heritage-conservation") },
     ],
+    links: [{ rel: "canonical", href: pageUrl("/verticals/heritage-conservation") }],
   }),
+  staticData: { sitemap: true },
 });
 
 import { VerticalProjectBlock as ProjectBlock } from "@/components/VerticalProjectBlock";

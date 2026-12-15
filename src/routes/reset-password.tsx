@@ -13,6 +13,7 @@ export const Route = createFileRoute("/reset-password")({
       { name: "robots", content: "noindex" },
     ],
   }),
+  staticData: { sitemap: false },
 });
 
 function ResetPasswordPage() {

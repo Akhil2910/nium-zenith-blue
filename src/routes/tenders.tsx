@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { pageUrl } from "@/lib/site";
 import { PostingsBoard } from "@/components/PostingsBoard";
 
 export const Route = createFileRoute("/tenders")({
@@ -17,8 +18,11 @@ export const Route = createFileRoute("/tenders")({
         content: "Procurement notices, RFPs and EOIs issued by NIUM.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: pageUrl("/tenders") },
     ],
+    links: [{ rel: "canonical", href: pageUrl("/tenders") }],
   }),
+  staticData: { sitemap: true },
 });
 
 function TendersPage() {

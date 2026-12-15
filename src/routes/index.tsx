@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { pageUrl } from "@/lib/site";
 import { Navbar } from "@/components/Navbar";
 import { IntroCurtain } from "@/components/IntroCurtain";
 import { Hero } from "@/components/sections/Hero";
@@ -35,8 +36,11 @@ export const Route = createFileRoute("/")({
           "Research, capacity building, and the digital backbone of Telangana's urban stack.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: pageUrl("/") },
     ],
+    links: [{ rel: "canonical", href: pageUrl("/") }],
   }),
+  staticData: { sitemap: true },
 });
 
 function Index() {

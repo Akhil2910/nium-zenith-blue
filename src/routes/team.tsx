@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { pageUrl } from "@/lib/site";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { Crown, UserCheck, X } from "lucide-react";
@@ -19,8 +20,11 @@ export const Route = createFileRoute("/team")({
       { property: "og:description", content: "Leadership and staff of the National Institute of Urban Management, Government of Telangana." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:url", content: pageUrl("/team") },
     ],
+    links: [{ rel: "canonical", href: pageUrl("/team") }],
   }),
+  staticData: { sitemap: true },
 });
 
 type Member = {

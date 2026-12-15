@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { pageUrl } from "@/lib/site";
 import { ArrowLeft, GraduationCap } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/sections/Footer";
@@ -21,8 +22,11 @@ export const Route = createFileRoute("/verticals/training-capacity")({
           "Training municipal staff, elected representatives and contractors across Telangana — ongoing and completed projects.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: pageUrl("/verticals/training-capacity") },
     ],
+    links: [{ rel: "canonical", href: pageUrl("/verticals/training-capacity") }],
   }),
+  staticData: { sitemap: true },
 });
 
 import { VerticalProjectBlock as ProjectBlock } from "@/components/VerticalProjectBlock";

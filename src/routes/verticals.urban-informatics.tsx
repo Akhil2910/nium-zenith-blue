@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { pageUrl } from "@/lib/site";
 import { ArrowLeft, MonitorCog } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/sections/Footer";
@@ -21,8 +22,11 @@ export const Route = createFileRoute("/verticals/urban-informatics")({
           "Digital public infrastructure for Telangana — AI-ICCC, TG-bPASS, BuildNow, websites and applications.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: pageUrl("/verticals/urban-informatics") },
     ],
+    links: [{ rel: "canonical", href: pageUrl("/verticals/urban-informatics") }],
   }),
+  staticData: { sitemap: true },
 });
 
 import { VerticalProjectBlock as ProjectBlock } from "@/components/VerticalProjectBlock";

@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { pageUrl } from "@/lib/site";
 import { motion } from "framer-motion";
 import { ArrowLeft, CheckCircle2 } from "lucide-react";
 import { useEffect } from "react";
@@ -24,8 +25,11 @@ export const Route = createFileRoute("/projects/completed")({
           "The full record of NIUM's completed projects, grouped by vertical — showcasing our contribution to India's urban story.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: pageUrl("/projects/completed") },
     ],
+    links: [{ rel: "canonical", href: pageUrl("/projects/completed") }],
   }),
+  staticData: { sitemap: true },
 });
 
 function CompletedProjectsPage() {

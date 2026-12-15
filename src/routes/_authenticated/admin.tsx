@@ -12,7 +12,10 @@ import { uploadPoster } from "@/lib/poster-upload";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   component: AdminPage,
-  head: () => ({ meta: [{ title: "Admin · NIUM Annual Calendar" }] }),
+  head: () => ({
+    meta: [{ title: "Admin · NIUM Annual Calendar" }, { name: "robots", content: "noindex" }],
+  }),
+  staticData: { sitemap: false },
 });
 
 type RegRow = {

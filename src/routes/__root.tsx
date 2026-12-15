@@ -11,6 +11,7 @@ import {
 
 import appCss from "../styles.css?url";
 import { Toaster } from "@/components/ui/sonner";
+import { SITE_URL } from "@/lib/site";
 
 function NotFoundComponent() {
   return (
@@ -96,7 +97,30 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap",
       },
     ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "GovernmentOrganization",
+          name: "National Institute of Urban Management",
+          alternateName: "NIUM",
+          url: `${SITE_URL}/`,
+          logo: `${SITE_URL}/favicon.png`,
+          email: "admin@nium.org.in",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "Opp: PTI Building, AC Guards, Masabtank",
+            addressLocality: "Hyderabad",
+            addressRegion: "Telangana",
+            postalCode: "500004",
+            addressCountry: "IN",
+          },
+        }),
+      },
+    ],
   }),
+  staticData: { sitemap: false },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,

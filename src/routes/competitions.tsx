@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { pageUrl } from "@/lib/site";
 import { PostingsBoard } from "@/components/PostingsBoard";
 
 export const Route = createFileRoute("/competitions")({
@@ -17,8 +18,11 @@ export const Route = createFileRoute("/competitions")({
         content: "Ideathons, challenges and open competitions hosted by NIUM.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: pageUrl("/competitions") },
     ],
+    links: [{ rel: "canonical", href: pageUrl("/competitions") }],
   }),
+  staticData: { sitemap: true },
 });
 
 function CompetitionsPage() {

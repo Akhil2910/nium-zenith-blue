@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { pageUrl } from "@/lib/site";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowLeft, ChevronDown, Building2, Users, FileText } from "lucide-react";
@@ -26,8 +27,11 @@ export const Route = createFileRoute("/about/more")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:url", content: pageUrl("/about/more") },
     ],
+    links: [{ rel: "canonical", href: pageUrl("/about/more") }],
   }),
+  staticData: { sitemap: true },
 });
 
 type Block = { heading?: string; paras: string[] };

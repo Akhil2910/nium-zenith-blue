@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { pageUrl } from "@/lib/site";
 import { ArrowLeft, Microscope } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/sections/Footer";
@@ -24,8 +25,11 @@ export const Route = createFileRoute("/verticals/research-development")({
           "Planning and geo-informatics research that shapes Telangana's urban future — ongoing and completed projects.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: pageUrl("/verticals/research-development") },
     ],
+    links: [{ rel: "canonical", href: pageUrl("/verticals/research-development") }],
   }),
+  staticData: { sitemap: true },
 });
 
 import { VerticalProjectBlock as ProjectBlock } from "@/components/VerticalProjectBlock";

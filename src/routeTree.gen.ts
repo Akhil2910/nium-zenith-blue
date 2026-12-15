@@ -16,6 +16,7 @@ import { Route as CalendarRouteImport } from './routes/calendar'
 import { Route as CompetitionsRouteImport } from './routes/competitions'
 import { Route as JobsRouteImport } from './routes/jobs'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as TendersRouteImport } from './routes/tenders'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
@@ -63,6 +64,11 @@ const JobsRoute = JobsRouteImport.update({
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TeamRoute = TeamRouteImport.update({
@@ -149,6 +155,7 @@ export interface FileRoutesByFullPath {
   '/competitions': typeof CompetitionsRoute
   '/jobs': typeof JobsRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/team': typeof TeamRoute
   '/tenders': typeof TendersRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -171,6 +178,7 @@ export interface FileRoutesByTo {
   '/competitions': typeof CompetitionsRoute
   '/jobs': typeof JobsRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/team': typeof TeamRoute
   '/tenders': typeof TendersRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -195,6 +203,7 @@ export interface FileRoutesById {
   '/competitions': typeof CompetitionsRoute
   '/jobs': typeof JobsRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/team': typeof TeamRoute
   '/tenders': typeof TendersRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
@@ -219,6 +228,7 @@ export interface FileRouteTypes {
     | '/competitions'
     | '/jobs'
     | '/reset-password'
+    | '/sitemap.xml'
     | '/team'
     | '/tenders'
     | '/admin'
@@ -241,6 +251,7 @@ export interface FileRouteTypes {
     | '/competitions'
     | '/jobs'
     | '/reset-password'
+    | '/sitemap.xml'
     | '/team'
     | '/tenders'
     | '/admin'
@@ -264,6 +275,7 @@ export interface FileRouteTypes {
     | '/competitions'
     | '/jobs'
     | '/reset-password'
+    | '/sitemap.xml'
     | '/team'
     | '/tenders'
     | '/_authenticated/admin'
@@ -288,6 +300,7 @@ export interface RootRouteChildren {
   CompetitionsRoute: typeof CompetitionsRoute
   JobsRoute: typeof JobsRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TeamRoute: typeof TeamRoute
   TendersRoute: typeof TendersRoute
   AboutMoreRoute: typeof AboutMoreRoute
@@ -352,6 +365,13 @@ declare module '@tanstack/react-router' {
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/team': {
@@ -474,6 +494,7 @@ const rootRouteChildren: RootRouteChildren = {
   CompetitionsRoute: CompetitionsRoute,
   JobsRoute: JobsRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TeamRoute: TeamRoute,
   TendersRoute: TendersRoute,
   AboutMoreRoute: AboutMoreRoute,
