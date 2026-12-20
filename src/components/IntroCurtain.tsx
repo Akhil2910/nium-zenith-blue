@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import tgEmblem from "@/assets/tg-emblem.png";
-import { WelcomeVideo } from "@/components/WelcomeVideo";
+import { WelcomePoster } from "@/components/WelcomeVideo";
 
 /**
  * Full-screen intro: "NIUM" on the left door, the Telangana emblem on the
@@ -18,7 +18,7 @@ let hasPlayed =
 export function IntroCurtain() {
   const [opening, setOpening] = useState(false);
   const [doorsGone, setDoorsGone] = useState(hasPlayed);
-  const [videoOpen, setVideoOpen] = useState(false);
+  const [posterOpen, setPosterOpen] = useState(false);
 
   useEffect(() => {
     if (hasPlayed) return;
@@ -26,7 +26,7 @@ export function IntroCurtain() {
     const t2 = setTimeout(() => {
       hasPlayed = true;
       setDoorsGone(true);
-      setVideoOpen(true);
+      setPosterOpen(true);
     }, 2400);
     return () => {
       clearTimeout(t1);
@@ -81,7 +81,7 @@ export function IntroCurtain() {
         </motion.div>
       )}
     </AnimatePresence>
-    <WelcomeVideo open={videoOpen} onClose={() => setVideoOpen(false)} />
+    <WelcomePoster open={posterOpen} onClose={() => setPosterOpen(false)} />
     </>
   );
 }

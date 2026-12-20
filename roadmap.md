@@ -1,5 +1,5 @@
 - [x] Recover 26 available employee portraits and bundle them for AWS.
 - [x] Use local portraits on team cards, profile dialogs and admin previews without changing stored URLs or replacement uploads.
 - [x] Verify all 26 portrait URLs, mobile/desktop viewing, profile dialog and regression tests.
-- [x] Show the uploaded welcome video after the opening doors, with playback controls and an X close button.
-- [x] Verify opening, dismissal, reload, mobile layout and video playback.
+- [x] Replace the entrance video with the supplied master class poster, keeping an X close button.
+- [x] Verify poster opening, dismissal, reload and mobile layout.
