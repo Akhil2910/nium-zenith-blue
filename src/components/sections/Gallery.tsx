@@ -28,7 +28,7 @@ import municipalFinanceWorkshop from "@/assets/events/municipal-finance-workshop
 import municipalFinanceAddress from "@/assets/events/municipal-finance-address-december.jpg.asset.json";
 import gedsiWorkshopGroup from "@/assets/events/gedsi-workshop-group-december.jpg.asset.json";
 
-type Item = { src: string; caption: string; date?: string; span: string; fit?: "cover" | "contain"; pos?: string };
+type Item = { src: string; caption: string; date?: string; span: string; fit?: "cover" | "contain"; pos?: string; hideCaption?: boolean };
 
 function FeaturedSlider() {
   const [i, setI] = useState(0);
@@ -86,10 +86,10 @@ const items: Item[] = [
   { src: unhSign.url, caption: "Cooperation Agreement Signing Ceremony — Municipal Administration & UN-Habitat", date: "8 Oct 2026", span: "md:col-span-2 md:row-span-2", pos: "center 75%" },
   { src: unhExchange.url, caption: "MA & UN-Habitat agreement", date: "8 Oct 2026", span: "" },
   { src: unhMemento.url, caption: "UN-Habitat delegation", date: "8 Oct 2026", span: "" },
-  { src: gedsiWorkshop.url, caption: "Financing & Institutionalising GEDSI — From Policy to Practice", span: "md:col-span-2 md:row-span-2", pos: "center" },
-  { src: municipalFinanceWorkshop.url, caption: "Workshop on Market Based Financing & Telangana Municipal Finance Academy", date: "18 Dec 2026", span: "", pos: "center" },
-  { src: municipalFinanceAddress.url, caption: "Address at the Workshop on Market Based Financing & Telangana Municipal Finance Academy", date: "18 Dec 2026", span: "", pos: "center" },
-  { src: gedsiWorkshopGroup.url, caption: "GEDSI Consultative Workshop — participants", span: "md:col-span-2", fit: "contain" },
+  { src: gedsiWorkshop.url, caption: "Financing & Institutionalising GEDSI — From Policy to Practice", span: "md:col-span-2 md:row-span-2", pos: "center", hideCaption: true },
+  { src: municipalFinanceWorkshop.url, caption: "Workshop on Market Based Financing & Telangana Municipal Finance Academy", span: "", pos: "center", hideCaption: true },
+  { src: municipalFinanceAddress.url, caption: "Address at the Workshop on Market Based Financing & Telangana Municipal Finance Academy", span: "", pos: "center", hideCaption: true },
+  { src: gedsiWorkshopGroup.url, caption: "GEDSI Consultative Workshop — participants", span: "md:col-span-2", fit: "contain", hideCaption: true },
   { src: uw3.url, caption: "Workshop on Scaling Safe and Sustainable Reuse of Treated Used Water in Telangana — Mercure Hotel", date: "21 Sep 2026", span: "md:col-span-2 md:row-span-2" },
   { src: uw1.url, caption: uwCaption, date: "21 Sep 2026", span: "" },
   { src: uw2.url, caption: uwCaption, date: "21 Sep 2026", span: "" },
@@ -205,7 +205,7 @@ export function Gallery() {
                   it.fit === "contain" ? "object-contain" : "object-cover object-top"
                 } group-hover:scale-105 transition duration-700`}
               />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[var(--navy)]/90 via-[var(--navy)]/40 to-transparent p-4">
+              {!it.hideCaption && <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[var(--navy)]/90 via-[var(--navy)]/40 to-transparent p-4">
                 {it.date && (
                   <div className="text-[var(--gold)] text-[11px] font-bold uppercase tracking-[0.16em]">
                     {it.date}
@@ -214,7 +214,7 @@ export function Gallery() {
                 <figcaption className="text-white text-xs md:text-sm font-medium">
                   {it.caption}
                 </figcaption>
-              </div>
+              </div>}
             </motion.figure>
           ))}
         </div>
