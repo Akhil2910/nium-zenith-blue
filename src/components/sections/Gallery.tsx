@@ -23,6 +23,10 @@ import parvat from "@/assets/events/parvat-manthan.jpg.asset.json";
 import cmModel from "@/assets/events/cm-model.jpg.asset.json";
 import cmPresentation from "@/assets/events/cm-presentation.jpg.asset.json";
 import cmWelcome from "@/assets/events/cm-welcome.jpg.asset.json";
+import gedsiWorkshop from "@/assets/events/gedsi-workshop-december.jpg.asset.json";
+import municipalFinanceWorkshop from "@/assets/events/municipal-finance-workshop-december.jpg.asset.json";
+import municipalFinanceAddress from "@/assets/events/municipal-finance-address-december.jpg.asset.json";
+import gedsiWorkshopGroup from "@/assets/events/gedsi-workshop-group-december.jpg.asset.json";
 
 type Item = { src: string; caption: string; date?: string; span: string; fit?: "cover" | "contain"; pos?: string };
 
@@ -82,6 +86,10 @@ const items: Item[] = [
   { src: unhSign.url, caption: "Cooperation Agreement Signing Ceremony — Municipal Administration & UN-Habitat", date: "8 Oct 2026", span: "md:col-span-2 md:row-span-2", pos: "center 75%" },
   { src: unhExchange.url, caption: "MA & UN-Habitat agreement", date: "8 Oct 2026", span: "" },
   { src: unhMemento.url, caption: "UN-Habitat delegation", date: "8 Oct 2026", span: "" },
+  { src: gedsiWorkshop.url, caption: "Financing & Institutionalising GEDSI — From Policy to Practice", span: "md:col-span-2 md:row-span-2", pos: "center" },
+  { src: municipalFinanceWorkshop.url, caption: "Workshop on Market Based Financing & Telangana Municipal Finance Academy", date: "18 Dec 2026", span: "", pos: "center" },
+  { src: municipalFinanceAddress.url, caption: "Address at the Workshop on Market Based Financing & Telangana Municipal Finance Academy", date: "18 Dec 2026", span: "", pos: "center" },
+  { src: gedsiWorkshopGroup.url, caption: "GEDSI Consultative Workshop — participants", span: "md:col-span-2", fit: "contain" },
   { src: uw3.url, caption: "Workshop on Scaling Safe and Sustainable Reuse of Treated Used Water in Telangana — Mercure Hotel", date: "21 Sep 2026", span: "md:col-span-2 md:row-span-2" },
   { src: uw1.url, caption: uwCaption, date: "21 Sep 2026", span: "" },
   { src: uw2.url, caption: uwCaption, date: "21 Sep 2026", span: "" },
